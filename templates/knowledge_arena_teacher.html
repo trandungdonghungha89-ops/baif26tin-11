@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1535">
+<title>Đấu trường tri thức – Bài 17+18+19</title>
+<style>
+:root{
+  --bg:#071027;--panel:#101b3d;--panel2:#17234d;--ink:#f7fbff;--muted:#b9c8ee;
+  --cyan:#30d7ff;--violet:#8f68ff;--pink:#ff4fbe;--gold:#ffd84d;--green:#35dc89;--red:#ff5b6e;
+  --line:rgba(255,255,255,.13);--shadow:0 22px 60px rgba(0,0,0,.34)
+}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,"Segoe UI",sans-serif;color:var(--ink)}
+body{background:radial-gradient(circle at 12% 10%,#25317c 0,transparent 31%),radial-gradient(circle at 86% 14%,#6d1f77 0,transparent 30%),linear-gradient(155deg,#061027,#0a1230 50%,#071022);overflow-x:hidden}
+button{font:inherit}.hidden{display:none!important}.app{width:min(1440px,96vw);margin:0 auto;padding:18px 0 28px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.logo{width:56px;height:56px;border-radius:18px;background:linear-gradient(145deg,var(--cyan),var(--violet) 55%,var(--pink));display:grid;place-items:center;font-size:30px;box-shadow:0 12px 32px rgba(63,140,255,.34)}.title{min-width:0}.title h1{font-size:clamp(25px,3vw,42px);margin:0;line-height:1.05;letter-spacing:.01em}.title p{margin:5px 0 0;color:var(--muted);font-weight:700;font-size:clamp(13px,1.4vw,17px)}
+.sound{border:1px solid var(--line);background:#ffffff12;color:#fff;border-radius:14px;padding:10px 14px;font-weight:800;cursor:pointer}.sound:hover{background:#ffffff1d}.panel{background:linear-gradient(155deg,rgba(22,35,78,.95),rgba(10,18,45,.96));border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:stretch}.hero-main{padding:34px;position:relative;overflow:hidden;min-height:520px}.hero-main:before{content:"";position:absolute;inset:auto -80px -100px auto;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,#3dd9ff66,transparent 65%)}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #ffffff2b;border-radius:999px;background:#ffffff0e;color:#dbe7ff;font-weight:800}.hero h2{font-size:clamp(42px,6vw,82px);line-height:.95;margin:24px 0 15px;background:linear-gradient(90deg,#fff,#63e8ff,#f6b8ff,#ffe86b);-webkit-background-clip:text;color:transparent}.hero .sub{font-size:clamp(20px,2.2vw,29px);font-weight:900;margin:0 0 12px}.hero .desc{max-width:850px;color:#c7d3f3;font-size:18px;line-height:1.5}.arena-visual{margin:26px 0 28px;height:135px;border-radius:24px;border:1px solid #ffffff18;background:linear-gradient(180deg,#14265e,#0c163d);position:relative;overflow:hidden}.arena-visual:before{content:"20";position:absolute;right:24px;top:12px;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-weight:1000;font-size:40px;background:#071027;border:5px solid var(--gold);box-shadow:0 0 30px #ffd84d45}.arena-visual:after{content:"A   B   C   D";position:absolute;left:28px;bottom:22px;font-size:33px;letter-spacing:12px;font-weight:1000;color:#fff;text-shadow:0 0 18px #58ddff}.stadium{position:absolute;left:30px;top:20px;font-size:45px}.btn{border:0;border-radius:18px;padding:15px 24px;min-height:54px;font-weight:1000;font-size:19px;cursor:pointer;transition:.18s}.btn:hover{transform:translateY(-2px)}.btn-primary{color:#091228;background:linear-gradient(135deg,#ffe45d,#ff9e32);box-shadow:0 12px 28px #ffb5343d}.btn-next{color:#04132a;background:linear-gradient(135deg,#55eaff,#5f82ff);box-shadow:0 12px 28px #44baff38}.btn-danger{color:#fff;background:#ffffff12;border:1px solid #ffffff24}.rules{padding:24px}.rules h3{margin:0 0 16px;font-size:25px}.rule{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #ffffff12}.rule:last-child{border-bottom:0}.rule b{display:block;margin-bottom:3px}.rule span{color:#b9c8ee;line-height:1.35}.r-icon{width:42px;height:42px;flex:0 0 42px;border-radius:14px;display:grid;place-items:center;background:#ffffff10;font-size:22px}
+.lobby{display:grid;grid-template-columns:1.08fr .92fr;gap:18px;align-items:stretch}.lobby-left{padding:24px}.room-code{font-size:clamp(38px,5vw,68px);font-weight:1000;letter-spacing:.12em;color:#75efff}.qr-wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.qr-box{background:#fff;border-radius:22px;padding:12px;width:min(250px,48vw)}.qr-box img{display:block;width:100%;height:auto}.join-info{flex:1;min-width:250px}.join-info p{color:var(--muted);line-height:1.45}.join-url{word-break:break-all;background:#08142f;border:1px solid #ffffff16;border-radius:14px;padding:12px;color:#dfe9ff;font-weight:700}.lobby-right{padding:20px;display:flex;flex-direction:column;min-height:0;max-height:680px}.lobby-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.count-pill{padding:8px 12px;border-radius:999px;background:#27df9a1b;border:1px solid #37e3a862;color:#7fffc8;font-weight:900}.players-scroll{flex:1;min-height:160px;overflow:auto;border:1px solid #ffffff12;border-radius:18px;padding:10px;background:#08142d}.player{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #ffffff0d}.player:last-child{border-bottom:0}.player-num{width:30px;height:30px;border-radius:10px;background:#ffffff10;display:grid;place-items:center;font-weight:900}.start-zone{flex:none;position:sticky;bottom:0;padding-top:12px;background:linear-gradient(180deg,transparent 0%,#101b3d 22%)}.start-zone .btn{width:100%;font-size:22px}.start-note{text-align:center;color:#a9bbe2;font-size:13px;margin-top:8px}
+.game-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:18px}.question-panel{padding:24px;min-width:0}.game-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.qtag{padding:8px 12px;border-radius:999px;background:#5a79ff2a;border:1px solid #8098ff55;font-weight:900}.timer{min-width:104px;text-align:center;font-size:40px;font-weight:1000;color:#fff;padding:8px 14px;border-radius:18px;background:linear-gradient(135deg,#ef3e68,#ff8f36);box-shadow:0 0 28px #ff5d6d35}.timer.urgent{animation:pulse .7s infinite}@keyframes pulse{50%{transform:scale(1.04);filter:brightness(1.2)}}.topic{color:#74ebff;font-weight:900;margin-top:18px}.question{font-size:clamp(25px,2.8vw,39px);line-height:1.16;font-weight:1000;margin:10px 0 20px}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choice{min-height:84px;border:2px solid #ffffff17;border-radius:20px;padding:16px;display:flex;gap:12px;align-items:center;background:#ffffff0b;font-size:19px;font-weight:800;line-height:1.3}.letter{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#415eff,#973fff);font-weight:1000}.side{display:grid;gap:18px;align-content:start}.stats{padding:20px}.stats h3{margin:0 0 14px}.metric{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #ffffff0e}.metric:last-child{border-bottom:0}.metric strong{font-size:23px}.progress{height:13px;border-radius:999px;background:#ffffff12;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#2ee5b2,#32baff);transition:width .3s}.leader-mini{padding:20px}.leader-mini h3{margin:0 0 12px}.leader-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff0c}.leader-row:last-child{border-bottom:0}.leader-row span:last-child{color:#7fffc8;font-weight:900}
+.review{padding:24px}.review-title{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.review-title h2{font-size:34px;margin:0}.answer-box{margin:16px 0;border-radius:20px;padding:18px;background:#31d68e19;border:1px solid #31d68e55}.answer-box b{color:#78ffc5}.explain{color:#c8d6f5;line-height:1.5}.review-grid{display:grid;grid-template-columns:1fr .75fr;gap:18px;margin-top:18px}.chart{padding:22px;min-height:360px;display:flex;align-items:flex-end;justify-content:center;gap:clamp(48px,9vw,140px);border-radius:22px;background:#07142f;border:1px solid #ffffff12}.bar-wrap{text-align:center;width:min(170px,32%)}.bar-number{font-size:35px;font-weight:1000;margin-bottom:8px}.bar-zone{height:220px;display:flex;align-items:flex-end;justify-content:center}.bar{width:100%;max-width:110px;min-height:6px;border-radius:18px 18px 8px 8px;transition:height .7s ease}.bar.good{background:linear-gradient(180deg,#54ffc0,#18b978);box-shadow:0 0 30px #31db9360}.bar.bad{background:linear-gradient(180deg,#ff8491,#e83e57);box-shadow:0 0 30px #ff596b55}.bar-label{font-weight:1000;font-size:18px;margin-top:10px}.honor{padding:22px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:linear-gradient(145deg,#251c5c,#3c1c5e)}.honor .cup{font-size:70px}.honor h3{font-size:25px;margin:8px 0}.honor .name{font-size:30px;color:#ffe56b;font-weight:1000}.honor .time{color:#c7d4f4;margin-top:6px}.review-actions{display:flex;justify-content:flex-end;margin-top:18px}
+.final{padding:28px}.final h2{text-align:center;font-size:clamp(38px,5vw,70px);margin:0;background:linear-gradient(90deg,#ffe86b,#65e9ff,#f5a6ff);-webkit-background-clip:text;color:transparent}.final-sub{text-align:center;color:#c7d4f3;margin:8px 0 22px}.summary-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.summary{padding:16px;border-radius:20px;background:#ffffff0c;border:1px solid #ffffff14;text-align:center}.summary b{display:block;font-size:30px;margin-top:5px}.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end;margin:26px auto;max-width:900px}.pod{padding:20px 14px;border-radius:22px;text-align:center;border:1px solid #ffffff20;background:#ffffff0c}.pod.first{min-height:210px;background:linear-gradient(155deg,#6b5512,#271f17);border-color:#ffd84d66}.pod.second{min-height:178px}.pod.third{min-height:158px}.medal{font-size:45px}.pod .name{font-size:22px;font-weight:1000;margin:8px 0}.pod .score{color:#7fffc8;font-weight:900}.final-table{max-height:270px;overflow:auto;border:1px solid #ffffff14;border-radius:18px}.rankrow{display:grid;grid-template-columns:60px 1fr 120px 150px;gap:10px;padding:11px 14px;border-bottom:1px solid #ffffff0d}.rankrow:last-child{border-bottom:0}.rankrow.head{position:sticky;top:0;background:#15224b;font-weight:1000}.final-actions{display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+@media(max-width:1000px){.hero,.lobby,.game-grid,.review-grid{grid-template-columns:1fr}.rules{order:2}.lobby-right{max-height:520px}.choices{grid-template-columns:1fr}.summary-cards{grid-template-columns:repeat(2,1fr)}.rankrow{grid-template-columns:50px 1fr 90px 110px}.hero-main{min-height:auto}}
+@media(max-width:620px){.app{width:min(96vw,760px)}.topbar{align-items:flex-start}.logo{width:48px;height:48px}.hero-main,.rules,.lobby-left,.lobby-right,.question-panel,.review,.final{padding:16px}.hero h2{font-size:45px}.choices{gap:8px}.choice{min-height:70px;padding:12px;font-size:16px}.summary-cards{grid-template-columns:1fr 1fr}.podium{grid-template-columns:1fr}.pod.first,.pod.second,.pod.third{min-height:auto}.chart{min-height:300px;gap:30px}.bar-zone{height:180px}.rankrow{grid-template-columns:42px 1fr 72px}.rankrow span:last-child{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand"><div class="logo">🏆</div><div class="title"><h1>ĐẤU TRƯỜNG TRI THỨC</h1><p>BÀI 17+18+19 · Tin học 10 · Màn hình giáo viên</p></div></div>
+    <button id="soundBtn" class="sound" type="button">🔊 Nhạc: BẬT</button>
+  </div>
+
+  <section id="intro" class="hero">
+    <div class="panel hero-main">
+      <div class="eyebrow">⚡ 20 GIÂY · 50 HỌC SINH · THI ĐẤU CÁ NHÂN</div>
+      <h2>AI ĐÚNG<br>AI NHANH?</h2>
+      <div class="sub">20 câu hỏi · Một lần chọn · Xếp hạng theo độ chính xác và tốc độ</div>
+      <div class="desc">Cả lớp cùng quét QR, mỗi học sinh dùng điện thoại riêng. Hết 20 giây, hệ thống công bố đáp án, biểu đồ Đúng/Sai và vinh danh người trả lời đúng nhanh nhất.</div>
+      <div class="arena-visual"><div class="stadium">🎓⚡🏟️</div></div>
+      <button id="createBtn" class="btn btn-primary" type="button">🚪 TẠO PHÒNG VÀO CHƠI</button>
+    </div>
+    <div class="panel rules">
+      <h3>🎮 LUẬT ĐẤU TRƯỜNG</h3>
+      <div class="rule"><div class="r-icon">⏱️</div><div><b>20 giây mỗi câu</b><span>Không trả lời trong thời gian quy định được tính là sai.</span></div></div>
+      <div class="rule"><div class="r-icon">🔒</div><div><b>Chỉ được chọn một lần</b><span>Đã chốt đáp án thì không thể thay đổi.</span></div></div>
+      <div class="rule"><div class="r-icon">📊</div><div><b>Biểu đồ 2 cột</b><span>Hết giờ chỉ thống kê số học sinh Đúng và Sai.</span></div></div>
+      <div class="rule"><div class="r-icon">⚡</div><div><b>Vinh danh tốc độ</b><span>Mỗi câu vinh danh học sinh trả lời đúng nhanh nhất.</span></div></div>
+      <div class="rule"><div class="r-icon">🥇</div><div><b>Top 3 chung cuộc</b><span>Nhiều câu đúng hơn xếp trên; nếu bằng nhau, tổng thời gian đúng nhanh hơn xếp trên.</span></div></div>
+    </div>
+  </section>
+
+  <section id="lobby" class="lobby hidden">
+    <div class="panel lobby-left">
+      <div class="eyebrow">📡 PHÒNG CHỜ</div>
+      <h2 style="margin:12px 0 4px">Mã phòng</h2>
+      <div id="roomCode" class="room-code">------</div>
+      <div class="qr-wrap">
+        <div class="qr-box"><img id="qr" alt="QR tham gia phòng"></div>
+        <div class="join-info">
+          <h3>Học sinh quét QR và nhập Họ và tên</h3>
+          <p>Có thể bắt đầu khi có từ <b>1 đến 50 học sinh</b>. Không cần chờ đủ 50 em.</p>
+          <div id="joinUrl" class="join-url"></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel lobby-right">
+      <div class="lobby-head"><h3 style="margin:0">👥 Học sinh đã vào phòng</h3><div id="playerCount" class="count-pill">0 / 50</div></div>
+      <div id="players" class="players-scroll"><div style="padding:18px;color:#9fb1da;text-align:center">Chưa có học sinh tham gia.</div></div>
+      <div class="start-zone">
+        <button id="startBtn" class="btn btn-primary" type="button" disabled>🚀 BẮT ĐẦU ĐẤU TRƯỜNG</button>
+        <div class="start-note">Nút Bắt đầu luôn nằm ngoài danh sách và không bị đẩy xuống khi có 40–50 học sinh.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questionScreen" class="game-grid hidden">
+    <div class="panel question-panel">
+      <div class="game-head"><div id="qTag" class="qtag">Câu 1 / 20</div><div id="timer" class="timer">20</div></div>
+      <div id="topic" class="topic"></div>
+      <div id="questionText" class="question"></div>
+      <div id="choices" class="choices"></div>
+    </div>
+    <div class="side">
+      <div class="panel stats">
+        <h3>📡 NHỊP ĐẬP CỦA LỚP</h3>
+        <div class="metric"><span>Học sinh tham gia</span><strong id="qPlayers">0</strong></div>
+        <div class="metric"><span>Đã trả lời</span><strong id="answered">0</strong></div>
+        <div class="metric"><span>Chưa trả lời</span><strong id="unanswered">0</strong></div>
+        <div class="progress"><span id="answerProgress"></span></div>
+      </div>
+      <div class="panel leader-mini">
+        <h3>🏅 Xếp hạng tạm thời</h3>
+        <div id="miniBoard"><div style="color:#9fb1da">Xếp hạng sẽ cập nhật sau khi có kết quả.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviewScreen" class="panel review hidden">
+    <div class="review-title"><h2>⏰ HẾT THỜI GIAN</h2><div id="reviewQ" class="qtag"></div></div>
+    <div class="answer-box"><b id="answerTitle"></b><div id="explanation" class="explain"></div></div>
+    <div class="review-grid">
+      <div class="chart">
+        <div class="bar-wrap"><div id="correctNum" class="bar-number">0</div><div class="bar-zone"><div id="correctBar" class="bar good"></div></div><div class="bar-label">✅ TRẢ LỜI ĐÚNG</div></div>
+        <div class="bar-wrap"><div id="wrongNum" class="bar-number">0</div><div class="bar-zone"><div id="wrongBar" class="bar bad"></div></div><div class="bar-label">❌ TRẢ LỜI SAI</div></div>
+      </div>
+      <div class="panel honor"><div class="cup">⚡🏆</div><h3>NHANH NHẤT & CHÍNH XÁC</h3><div id="fastestName" class="name">Chưa có</div><div id="fastestTime" class="time"></div><div id="reviewDetail" style="margin-top:16px;color:#b9c8ee"></div></div>
+    </div>
+    <div class="review-actions"><button id="nextBtn" class="btn btn-next" type="button">CÂU TIẾP THEO →</button></div>
+  </section>
+
+  <section id="finalScreen" class="panel final hidden">
+    <h2>🏆 VINH DANH CHUNG CUỘC</h2>
+    <div class="final-sub">ĐẤU TRƯỜNG TRI THỨC – BÀI 17+18+19</div>
+    <div class="summary-cards">
+      <div class="summary">Số câu hỏi<b id="sumQuestions">20</b></div>
+      <div class="summary">Học sinh tham gia<b id="sumPlayers">0</b></div>
+      <div class="summary">Tổng lượt đúng<b id="sumCorrect">0</b></div>
+      <div class="summary">Tỷ lệ đúng toàn lớp<b id="sumPercent">0%</b></div>
+    </div>
+    <div id="podium" class="podium"></div>
+    <div id="finalTable" class="final-table"></div>
+    <div class="final-actions"><a href="/" class="btn btn-danger" style="text-decoration:none">← VỀ KHO GAME</a><button id="newRoomBtn" class="btn btn-primary" type="button">🔁 TẠO PHÒNG MỚI</button></div>
+  </section>
+</div>
+<script>
+(()=>{
+  const $=s=>document.querySelector(s); const screens=['intro','lobby','questionScreen','reviewScreen','finalScreen'];
+  let room='', teacherToken='', lastPhase='', lastQuestion=-99, musicOn=true, audioCtx=null, musicTimer=null, currentEndsAt=null;
+  const letters=['A','B','C','D'];
+  function show(id){screens.forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));}
+  function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+  function headers(){return {'Content-Type':'application/json','X-Knowledge-Teacher':teacherToken};}
+  function fmtMs(ms){return ms==null?'':(ms/1000).toFixed(2)+' giây';}
+  function audio(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended')audioCtx.resume(); return audioCtx;}
+  function tone(freq,dur=.12,vol=.025,type='sine'){if(!musicOn)return;const c=audio(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(vol,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+dur);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+dur);}
+  function startMusic(){if(!musicOn||musicTimer)return;audio();let step=0;const seq=[196,247,294,330,294,247,220,247];musicTimer=setInterval(()=>{tone(seq[step++%seq.length],.32,.012,'triangle')},420);}
+  function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}}
+  $('#soundBtn').addEventListener('click',()=>{musicOn=!musicOn;$('#soundBtn').textContent=musicOn?'🔊 Nhạc: BẬT':'🔇 Nhạc: TẮT';if(musicOn)startMusic();else stopMusic();});
+
+  async function createRoom(){
+    startMusic(); const r=await fetch('/api/knowledge-arena/create',{method:'POST'}); const d=await r.json();
+    if(!r.ok){alert(d.error||'Không tạo được phòng');return}
+    room=d.code;teacherToken=d.teacher_token;sessionStorage.setItem('knowledge_teacher',JSON.stringify({room,teacherToken}));
+    $('#roomCode').textContent=room;$('#joinUrl').textContent=d.join_url;$('#qr').src=`/dau-truong-tri-thuc-17-18-19/qr.png?room=${encodeURIComponent(room)}&t=${Date.now()}`;show('lobby');poll();
+  }
+  $('#createBtn').addEventListener('click',createRoom); $('#newRoomBtn').addEventListener('click',()=>{sessionStorage.removeItem('knowledge_teacher');location.reload()});
+  $('#startBtn').addEventListener('click',()=>nextQuestion()); $('#nextBtn').addEventListener('click',()=>nextQuestion());
+  async function nextQuestion(){const r=await fetch(`/api/knowledge-arena/${room}/next`,{method:'POST',headers:headers(),body:'{}'});const d=await r.json();if(!r.ok){alert(d.error||'Không thể chuyển câu');return}tone(660,.18,.05,'square');await pollOnce();}
+  function choiceHtml(q){return q.options.map((x,i)=>`<div class="choice"><div class="letter">${letters[i]}</div><div>${esc(x)}</div></div>`).join('');}
+  function renderLobby(st){show('lobby');$('#playerCount').textContent=`${st.player_count} / ${st.max_players}`;$('#startBtn').disabled=st.player_count<1;const p=st.players||[];$('#players').innerHTML=p.length?p.map((n,i)=>`<div class="player"><div class="player-num">${i+1}</div><div>${esc(n)}</div></div>`).join(''):'<div style="padding:18px;color:#9fb1da;text-align:center">Chưa có học sinh tham gia.</div>';}
+  function renderQuestion(st){show('questionScreen');const q=st.question;$('#qTag').textContent=`Câu ${st.question_number} / ${st.total_questions}`;$('#topic').textContent='📘 '+q.topic;$('#questionText').textContent=q.question;$('#choices').innerHTML=choiceHtml(q);$('#qPlayers').textContent=st.player_count;$('#answered').textContent=st.answered_count;$('#unanswered').textContent=st.unanswered_count;$('#answerProgress').style.width=(st.player_count?Math.min(100,st.answered_count/st.player_count*100):0)+'%';updateTimer(st);}
+  function updateTimer(st){currentEndsAt=st.ends_at_ms||null;paintTimer();} function paintTimer(){if(lastPhase!=='question'||!currentEndsAt)return;const sec=Math.max(0,Math.ceil((currentEndsAt-Date.now())/1000));$('#timer').textContent=sec;$('#timer').classList.toggle('urgent',sec<=5);}
+  function renderReview(st){show('reviewScreen');const rv=st.review,q=st.question;$('#reviewQ').textContent=`Câu ${st.question_number} / ${st.total_questions}`;$('#answerTitle').textContent=`Đáp án đúng: ${letters[rv.answer]}. ${rv.answer_text}`;$('#explanation').textContent=rv.explanation;$('#correctNum').textContent=rv.correct;$('#wrongNum').textContent=rv.wrong;const max=Math.max(1,rv.correct,rv.wrong);$('#correctBar').style.height=Math.max(8,rv.correct/max*220)+'px';$('#wrongBar').style.height=Math.max(8,rv.wrong/max*220)+'px';if(rv.fastest){$('#fastestName').textContent=rv.fastest.name;$('#fastestTime').textContent='Thời gian: '+fmtMs(rv.fastest.elapsed_ms);}else{$('#fastestName').textContent='Chưa có học sinh trả lời đúng';$('#fastestTime').textContent='';}$('#reviewDetail').textContent=`Đã trả lời: ${rv.answered}/${st.player_count} · Không trả lời: ${rv.unanswered} (tính sai)`;$('#nextBtn').textContent=st.question_number>=st.total_questions?'XEM TỔNG KẾT →':`CÂU ${st.question_number+1} →`;renderMiniBoard(st.leaderboard||[]);}
+  function renderMiniBoard(board){const host=$('#miniBoard');if(!host)return;host.innerHTML=board.slice(0,5).map((r,i)=>`<div class="leader-row"><span>${['🥇','🥈','🥉','4.','5.'][i]} ${esc(r.name)}</span><span>${r.correct} đúng</span></div>`).join('')||'<div style="color:#9fb1da">Xếp hạng sẽ cập nhật sau khi có kết quả.</div>';}
+  function podHtml(top){const slots=[top[1],top[0],top[2]],cls=['second','first','third'],med=['🥈','🥇','🥉'];return slots.map((r,i)=>r?`<div class="pod ${cls[i]}"><div class="medal">${med[i]}</div><div class="name">${esc(r.name)}</div><div class="score">${r.correct} câu đúng</div><div style="color:#aebfe5;margin-top:5px">${fmtMs(r.time_ms)}</div></div>`:`<div class="pod ${cls[i]}"><div class="medal">${med[i]}</div><div class="name">—</div></div>`).join('');}
+  function renderFinal(st){show('finalScreen');const f=st.final;$('#sumQuestions').textContent=f.question_count;$('#sumPlayers').textContent=f.player_count;$('#sumCorrect').textContent=f.total_correct;$('#sumPercent').textContent=f.correct_percent+'%';$('#podium').innerHTML=podHtml(f.top3||[]);const rows=f.leaderboard||[];$('#finalTable').innerHTML=`<div class="rankrow head"><span>Hạng</span><span>Họ và tên</span><span>Đúng</span><span>Thời gian</span></div>`+rows.map(r=>`<div class="rankrow"><span>${r.rank}</span><span>${esc(r.name)}</span><span>${r.correct}/${f.question_count}</span><span>${fmtMs(r.time_ms)}</span></div>`).join('');if(lastPhase!=='finished')tone(880,.35,.06,'triangle');}
+  function render(st){if(st.phase!==lastPhase){if(st.phase==='review')tone(520,.22,.04);lastPhase=st.phase}if(st.phase==='lobby')renderLobby(st);else if(st.phase==='question')renderQuestion(st);else if(st.phase==='review')renderReview(st);else if(st.phase==='finished')renderFinal(st);}
+  async function pollOnce(){if(!room)return;try{const r=await fetch(`/api/knowledge-arena/${room}/state?t=${Date.now()}`,{headers:{'X-Knowledge-Teacher':teacherToken}});if(r.ok)render(await r.json());}catch(e){}}
+  async function poll(){await pollOnce();setTimeout(poll,650);}
+  const saved=sessionStorage.getItem('knowledge_teacher');if(saved){try{const s=JSON.parse(saved);if(s.room&&s.teacherToken){room=s.room;teacherToken=s.teacherToken;$('#roomCode').textContent=room;$('#qr').src=`/dau-truong-tri-thuc-17-18-19/qr.png?room=${encodeURIComponent(room)}&t=${Date.now()}`;startMusic();poll();}}catch(e){sessionStorage.removeItem('knowledge_teacher')}}
+  setInterval(paintTimer,200);
+})();
+</script>
+</body>
+</html>
