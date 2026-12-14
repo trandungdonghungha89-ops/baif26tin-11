@@ -1350,9 +1350,13 @@ app.register_blueprint(arena_bp)
 from game6_city import city_bp
 app.register_blueprint(city_bp)
 
+# GAME 7: Dau truong tri thuc - Bai 17+18+19
+from game7_knowledge_arena import knowledge_arena_bp
+app.register_blueprint(knowledge_arena_bp)
+
 @app.get("/health")
 def health():
-    return jsonify({"ok": True, "games": 6, "questions": len(QUESTIONS), "escape_questions": len(ESCAPE_QUESTIONS), "arena_questions": len(ARENA_QUESTIONS)})
+    return jsonify({"ok": True, "games": 7, "questions": len(QUESTIONS), "escape_questions": len(ESCAPE_QUESTIONS), "arena_questions": len(ARENA_QUESTIONS)})
 
 
 if __name__ == "__main__":
